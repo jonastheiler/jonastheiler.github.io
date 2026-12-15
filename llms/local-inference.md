@@ -36,6 +36,9 @@ reply = client.chat.completions.create(model="local", messages=[{"role": "user",
 - [privacy-gateway](https://github.com/jonastheiler/privacy-gateway): llama.cpp in Docker,
   capped at 4 CPUs and 4 GB RAM. 1.7B Q4 takes 4.8 s per document. Q8 adds 3.7 points for
   twice the latency, and 4B adds 6 points for 2.5 times. The 0.6B model never finds an IBAN.
+- [parliament-topics](https://github.com/jonastheiler/parliament-topics): Qwen3-1.7B in bfloat16 on a
+  laptop CPU names 54 topics in about 20 minutes. One call per topic, not per text, keeps a
+  small local model fast enough.
 
 ## Sources
 

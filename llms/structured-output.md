@@ -47,6 +47,8 @@ Bulletin.model_json_schema()           # the schema to hand to a constrained dec
   with no problems.
 - [avalanche-api](https://github.com/jonastheiler/avalanche-api): every answer is validated against the Pydantic schema
   before it is returned. An invalid one becomes a 502 that includes the raw output.
+- [parliament-topics](https://github.com/jonastheiler/parliament-topics): all 54 label answers were valid
+  JSON. A rule the model ignored (Swiss spelling, no "ß") is enforced in code.
 
 ## Sources
 

@@ -44,6 +44,9 @@ def predict(motion: dict) -> float:
 - [avalanche-api](https://github.com/jonastheiler/avalanche-api): a FastAPI service for an LLM. The model loads in the
   lifespan, every answer is parsed into the Pydantic schema (a 502 otherwise), and requests
   that arrive within 50 ms share one batch.
+- [parliament-topics](https://github.com/jonastheiler/parliament-topics): the API serves a run, not a
+  model: topics and centroids are read from Postgres. Only `/classify` loads the embedding
+  model, lazily on the first call (~4 s, then ~0.2 s).
 
 ## Sources
 

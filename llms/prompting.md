@@ -36,6 +36,9 @@ answer = message.content[0].text
   against 5-shot (0.610). The prompts were tuned on a separate validation sample.
 - [privacy-gateway](https://github.com/jonastheiler/privacy-gateway): the local model is only
   asked to list the entities it finds. Code does the replacement.
+- [parliament-topics](https://github.com/jonastheiler/parliament-topics): Qwen3-1.7B names topics in German,
+  like the data. An English prompt mislabelled cross-border commuters as migration. Asking for
+  the description before the label, no example label and a neutral tone each fixed a failure.
 
 ## Sources
 

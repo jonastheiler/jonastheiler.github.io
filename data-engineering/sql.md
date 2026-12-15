@@ -43,6 +43,9 @@ duckdb.sql("SELECT AVG(temp) FROM 'data/observations/*.parquet'").df()
 
 - [shiny-k8s-lab](https://github.com/jonastheiler/shiny-k8s-lab): a PostgreSQL schema from
   `init.sql`, queried with `psql` inside the cluster.
+- [parliament-topics](https://github.com/jonastheiler/parliament-topics): one Postgres database holds the
+  input, cached embeddings (pgvector), runs and results, linked by keys. Finding the topic of
+  a new text is one query: `ORDER BY centroid <=> %s::vector LIMIT 3`.
 
 ## Sources
 

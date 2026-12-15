@@ -38,6 +38,8 @@ data = response.json()
   November 2023, in four languages.
 - [motion-forecast](https://github.com/jonastheiler/motion-forecast): about 20,000 Motionen
   and Postulate from the parliament's web service, with an API key in `PARL_API_KEY`.
+- [parliament-topics](https://github.com/jonastheiler/parliament-topics): all Motionen since 2019 from the
+  same web service, upserted so a refetch updates rows in place.
 
 ## Sources
 

@@ -12,5 +12,8 @@ The projects where I learnt the topics in this wiki.
   LLM strips personal data before text reaches a cloud LLM.
 - [motion-forecast](https://github.com/jonastheiler/motion-forecast): predicts the
   Federal Council's answer to parliamentary motions, with the MLflow lifecycle.
+- [parliament-topics](https://github.com/jonastheiler/parliament-topics): finds the topics
+  in Swiss parliamentary Motionen without labels, names them with a local LLM, and serves
+  them through an API and a small UI.
 - [shiny-k8s-lab](https://github.com/jonastheiler/shiny-k8s-lab): an R Shiny app taken
   from a Docker image to a Kubernetes deployment.

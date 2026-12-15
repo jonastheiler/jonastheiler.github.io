@@ -40,6 +40,10 @@ E = encoder.encode(["query: " + t for t in texts], normalize_embeddings=True)
   beat frozen multilingual-e5-small embeddings (0.459) and a fully fine-tuned e5 model
   (0.463). The embedding sums up what a text is about, while word counts let the classifier
   weigh every term.
+- [parliament-topics](https://github.com/jonastheiler/parliament-topics): EmbeddingGemma 2, cut to 256
+  dimensions (Matryoshka), against multilingual-e5-base at 768: 97% of the 10 nearest
+  neighbours share a policy area, against 94%. Both models get the same task prefix for every
+  text, because clustering compares texts of one kind.
 
 ## Sources
 

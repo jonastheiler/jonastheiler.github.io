@@ -37,6 +37,9 @@ use a judge, check it against human labels first.
 - [privacy-gateway](https://github.com/jonastheiler/privacy-gateway): "protected" means the
   identifying part is gone. Round-trip checks showed 0 of 80 placeholders broken, but the
   salutation surviving in only 15% of replies, down from 91%.
+- [parliament-topics](https://github.com/jonastheiler/parliament-topics): free labels: the parliament's policy
+  areas check topics found without labels, against a random baseline of 0.30. Three seeds per
+  model showed the seed alone moves purity by up to 0.04.
 
 ## Sources
 

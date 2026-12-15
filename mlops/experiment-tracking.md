@@ -35,6 +35,9 @@ with mlflow.start_run(run_name="tfidf+metadata"):
   calibration plot and a per-party table. Autologging made runs about 7× slower.
 - [lucerne-temp](https://github.com/jonastheiler/lucerne_temp), without a tracker: a model
   card and a backtest report in Markdown, versioned in git.
+- [parliament-topics](https://github.com/jonastheiler/parliament-topics): without MLflow, a `runs` table in
+  Postgres stores each run's parameters and metrics, and every topic and assignment refers to
+  its run. The API serves the one marked `is_active`.
 
 ## Sources
 

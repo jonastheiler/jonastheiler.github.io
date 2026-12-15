@@ -7,6 +7,7 @@ const SHINY = "https://github.com/jonastheiler/shiny-k8s-lab/blob/main/";
 const PRIVACY = "https://github.com/jonastheiler/privacy-gateway/blob/main/";
 const API = "https://github.com/jonastheiler/avalanche-api/blob/main/";
 const MOTION = "https://github.com/jonastheiler/motion-forecast/blob/main/";
+const TOPICS = "https://github.com/jonastheiler/parliament-topics/blob/main/";
 
 const CARDS = [
   {
@@ -446,5 +447,59 @@ const CARDS = [
     q: "How do the live forecasts prove they were made before the answer, and how do they show that the model has gone stale?",
     a: "`forecasts.csv` is only ever appended to, and each run commits and pushes it, so git timestamps every forecast before the Federal Council answers. Later runs score the answered forecasts and log the live log loss next to the champion's test log loss. When the live score climbs well above the test score, it's time to retrain.",
     link: MOTION + "src/motion_forecast/forecast.py#L84-L112",
+  },
+  {
+    repo: "parliament-topics",
+    q: "Why does every Motion get the same instruction prefix before it is embedded (`task: clustering | query: ` for EmbeddingGemma, `query: ` for e5)?",
+    a: "Both models were trained with a task prefix and embed text differently depending on it. Clustering compares texts of the same kind with each other (symmetric), unlike search, where a short query is matched to long passages. So every Motion gets the same prefix, and the same one is used for new texts at `/classify`.",
+    link: TOPICS + "src/parliament_topics/embed.py#L21-L35",
+  },
+  {
+    repo: "parliament-topics",
+    q: "EmbeddingGemma 2 gives 768 numbers per text, but only the first 256 are kept. Why does that work?",
+    a: "It was trained with Matryoshka representation learning: the loss also scores shorter prefixes of the vector, so the leading numbers carry most of the meaning. Cutting to 256 keeps almost all quality with a third of the storage and faster search. After cutting, the vector is rescaled to length 1, so cosine similarity is again the dot product.",
+    link: TOPICS + "src/parliament_topics/embed.py#L75-L84",
+  },
+  {
+    repo: "parliament-topics",
+    q: "Why reduce the embeddings with UMAP before clustering, and why `min_dist=0.0`?",
+    a: "Density-based clustering works poorly in 256 dimensions: distances become similar and every point looks isolated. UMAP keeps each Motion's 15 nearest neighbours close in just 5 dimensions. `min_dist=0.0` lets those neighbours pack tightly, which makes dense groups for HDBSCAN. That is good for clustering, bad for a plot.",
+    link: TOPICS + "src/parliament_topics/topics.py#L30-L39",
+  },
+  {
+    repo: "parliament-topics",
+    q: "Why HDBSCAN instead of k-means for the topics?",
+    a: "k-means needs the number of topics in advance and puts every text in one. HDBSCAN finds the dense groups by itself and leaves the rest as noise (topic -1). The only setting is the smallest topic size (20 Motionen). One-off Motionen don't blur the topics, at the price of 24% of Motionen in no topic.",
+    link: TOPICS + "src/parliament_topics/topics.py#L42-L46",
+  },
+  {
+    repo: "parliament-topics",
+    q: "What is c-TF-IDF, and why `max_df=0.3` instead of a German stop-word list?",
+    a: "Each topic's Motionen are glued into one document, and TF-IDF across these topic documents finds the words frequent in one topic and rare in the others. Term frequency is a share, so big topics don't win. Words in more than 30% of all Motionen (\"der\", \"Bundesrat\", \"beauftragt\") say nothing about a topic: dropping them also removes the parliament's own boilerplate, which no stop-word list knows.",
+    link: TOPICS + "src/parliament_topics/topics.py#L49-L65",
+  },
+  {
+    repo: "parliament-topics",
+    q: "How are topics found without labels evaluated, and why three seeds per model?",
+    a: "The parliament tags every Motion with policy areas. Purity is the share of each topic's Motionen tagged with its most common area: 0.905, against 0.30 for random topics of the same sizes. Noise share and keyword diversity are measured too. UMAP is random, and the seed alone moved purity by up to 0.04, so one run per model could not separate Gemma from e5.",
+    link: TOPICS + "src/parliament_topics/topics.py#L77-L93",
+  },
+  {
+    repo: "parliament-topics",
+    q: "The label prompt asks for the description first and the label second. Why the order?",
+    a: "The model writes left to right. Written first, the label tends to copy the title of one Motion. Written second, it sums up a sentence the model has just written about the whole topic. The prompt is also German, like the data: in English, a small model called cross-border commuters \"Migration and Integration\".",
+    link: TOPICS + "src/parliament_topics/label.py#L19-L36",
+  },
+  {
+    repo: "parliament-topics",
+    q: "Why is the database the centre of the pipeline, and what does `is_active` do?",
+    a: "Motionen, embeddings (once per model, reused by every run), runs with their parameters and metrics, topics and assignments all sit in one Postgres database, linked by keys. Every result can be traced to the run and data that made it. The API serves the one run marked `is_active`, so switching or rolling back is one `UPDATE`.",
+    link: TOPICS + "schema.sql",
+  },
+  {
+    repo: "parliament-topics",
+    q: "How does `/classify` find the topic of a new text, and why are its similarities all between 0.83 and 0.92?",
+    a: "It embeds the text with the run's model and orders the topic centroids by pgvector's cosine distance (`<=>`), returning the closest three. The model loads on the first call, not at start-up. All Motionen share a common direction in embedding space, so every centroid is fairly close to every text: the ranking counts, not the number.",
+    link: TOPICS + "src/parliament_topics/api.py#L152-L165",
   },
 ];
